@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: MIT
+
+description: |
+  Switches Caps Lock off when the host reports it on, and does nothing otherwise. It can never
+  switch Caps Lock on.
+
+compatible: "zmk,behavior-caps-off"
+
+include: zero_param.yaml

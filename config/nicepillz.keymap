@@ -43,6 +43,16 @@ ZMK_BEHAVIOR(f14_out, mod_morph,
     mods = <(MOD_LSFT|MOD_RSFT)>;
 )
 
+// Caps Lock key on the SYSTEM layer: switches Caps Lock off if the host has it on, never on.
+/ {
+    behaviors {
+        caps_off: caps_off {
+            compatible = "zmk,behavior-caps-off";
+            #binding-cells = <0>;
+        };
+    };
+};
+
 // FUNCTION thumb key: FN layer while held with another key, next layer when tapped on its own.
 // Used as &fn_key FN <next layer>. hold-preferred: any key pressed while it is down is an FN key.
 ZMK_BEHAVIOR(fn_key, hold_tap,
@@ -77,10 +87,10 @@ ZMK_BEHAVIOR(fn_key, hold_tap,
 /*  custom Keymaps  */
 /********************/
 // Windows layout following the Kinesis Advantage legends. Caps Lock position is F5.
-// ZMK Studio: connect over USB with the keyboard running normally (not in bootloader), then press
-// the F13 key to unlock.
+// ZMK Studio: connect over USB with the keyboard running normally (not in bootloader); no unlock
+// key is needed (CONFIG_ZMK_STUDIO_LOCKING=n).
 //
-    // | ESC   | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 |      | F9 | F10 | F11 | F12 |UNLOCK| F14  | PSCRN| LAYER | PROGRAM |   (F13 = Studio unlock, Shift+F14 = BT/USB output)
+    // | ESC   | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 |      | F9 | F10 | F11 | F12 | F13  | F14  | PSCRN| LAYER | PROGRAM |   (Shift+F14 = BT/USB output)
     // |   =   |  1   |  2   |  3   |  4   |  5   |                |  6   |  7   |  8   |  9   |  0   |  -   |
     // |  TAB  |  Q   |  W   |  E   |  R   |  T   |                |  Y   |  U   |  I   |  O   |  P   |  \   |
     // |  F5   |  A   |  S   |  D   |  F   |  G   |                |  H   |  J   |  K   |  L   |  ;   |  '   |   (Caps Lock key = F5)
@@ -96,7 +106,7 @@ ZMK_BEHAVIOR(fn_key, hold_tap,
     // work on the BLUETOOTH layer (dot 5).
 
 ZMK_LAYER(default_layer,
-    &kp ESC     &kp F1       &kp F2      &kp F3        &kp F4            &kp F5   &kp F6  &kp F7  &kp F8                    &kp F9       &kp F10          &kp F11    &kp F12 &studio_unlock  &f14_out        &kp PSCRN       &to LOWER  &mo SYSTEM
+    &kp ESC     &kp F1       &kp F2      &kp F3        &kp F4            &kp F5   &kp F6  &kp F7  &kp F8                    &kp F9       &kp F10          &kp F11    &kp F12 &kp F13         &f14_out        &kp PSCRN       &to LOWER  &mo SYSTEM
     &kp EQUAL   &kp N1       &kp N2      &kp N3        &kp N4            &kp N5                     &kp N6    &kp N7         &kp N8          &kp N9      &kp N0          &kp MINUS
     &kp TAB     &kp Q        &kp W       &kp E         &kp R             &kp T                      &kp Y     &kp U          &kp I           &kp O       &kp P           &kp BSLH
     &kp F5      &kp A        &kp S       &kp D         &kp F             &kp G                      &kp H     &kp J          &kp K           &kp L       &kp SEMI        &kp SQT
@@ -138,13 +148,13 @@ ZMK_LAYER(fn_layer,
 )
 
 // SYSTEM (dot 4, or hold PROGRAM): ESC or = -> bootloader (flashing mode), F1-F4 select Bluetooth
-// profile 1-4, F8 forgets all four Bluetooth pairings, Caps Lock key -> Caps Lock, left Shift ->
-// leader key.
+// profile 1-4, F8 forgets all four Bluetooth pairings, Caps Lock key -> Caps Lock OFF (it can
+// never switch it on), left Shift -> leader key.
 ZMK_LAYER(system_layer,
     &bootloader  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &trans  &trans  &trans  &bt BT_CLR_ALL   &trans  &trans  &trans  &trans  &trans  &trans  &trans  &to BLUETOOTH  &trans
     &bootloader  &trans  &trans  &trans  &trans  &trans                                                                   &trans  &trans  &trans  &trans  &trans  &trans
     &trans  &trans  &trans  &trans  &trans  &trans                                                                   &trans  &trans  &trans  &trans  &trans  &trans
-    &kp CAPS  &trans  &trans  &trans  &trans  &trans                                                                 &trans  &trans  &trans  &trans  &trans  &trans
+    &caps_off &trans  &trans  &trans  &trans  &trans                                                                 &trans  &trans  &trans  &trans  &trans  &trans
     &leader   &trans  &trans  &trans  &trans  &trans                                                                 &trans  &trans  &trans  &trans  &trans  &trans
             &trans  &trans  &trans  &trans                                                                                   &trans  &trans  &trans  &trans
                                                   &trans  &trans                                        &fn_key FN BLUETOOTH  &trans

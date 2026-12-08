@@ -1,4 +1,5 @@
 target_sources(app PRIVATE leds.c)
+target_sources_ifdef(CONFIG_ZMK_HID_INDICATORS app PRIVATE caps_off.c)
 target_sources_ifdef(CONFIG_NICEPILLZ_STATUS_SCREEN app PRIVATE custom_status_screen.c view_draw.c)
 
 # Stamp the firmware with a hash of the keymap, so a flash with a changed keymap discards the

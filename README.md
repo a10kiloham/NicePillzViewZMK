@@ -30,7 +30,7 @@ The keymap follows the Kinesis Advantage legends and targets Windows.
 ## Quick reference
 | Key | Function |
 | --- | --- |
-| F13 (the Print Screen key) | Unlock ZMK Studio |
+| F13 (the Print Screen key) | F13 |
 | F14 (the Scroll Lock key) | F14; with Shift: output between Bluetooth and USB |
 | Pause key, right of F14 | Print Screen |
 | Keypad key (F16) | Layer: steps to the next layer in a loop |
@@ -39,7 +39,7 @@ The keymap follows the Kinesis Advantage legends and targets Windows.
 | Program + F1, F2, F3, F4 | Select Bluetooth profile 1 to 4 |
 | Program + F8 | Forget all four Bluetooth pairings |
 | Program + Esc or = | Bootloader, for flashing |
-| Program + Caps Lock key | Caps Lock |
+| Program + Caps Lock key | Caps Lock off (never on) |
 | Program + left Shift | Leader key |
 | Caps Lock key, left side | F5 |
 | Key beneath X | Win (GUI) |
@@ -76,15 +76,15 @@ condensed version that fits a 3 x 3 inch label in a monospace font at 8 pt.
 ```
 NICE PILLZ VIEW - QUICK REFERENCE
 
-TOP RIGHT  F13 Unlock Studio |
-  F14 | PrtSc | Layer | Program
+TOP RIGHT  F13 | F14 | PrtSc |
+  Layer | Program
   Shift+F14  Bluetooth <-> USB
 
 SYSTEM     hold Program +
   F1 F2 F3 F4  Bluetooth device 1-4
   F8        forget all pairings
   Esc or =  flash mode (NICENANO)
-  Caps key  Caps Lock
+  Caps key  Caps Lock OFF
 
 LAYER  next layer, loops 1 to 5
   1 Default 2 Lower 3 FN 4 System 5 BT
@@ -105,7 +105,7 @@ github.com/a10kiloham/NicePillzViewZMK
   **Win**.
 - Thumbs: Ctrl, Alt | Function, Ctrl on top; Backspace, Delete | Enter, Space on the big keys.
   **Function** held with another key = that key on the FN layer; tapped alone = the Layer key.
-- Top right keys after F12: **Studio unlock** (F13), **F14** (Shift + F14 = Bluetooth/USB
+- Top right keys after F12: **F13**, **F14** (Shift + F14 = Bluetooth/USB
   output), **Print Screen**, **Layer**, **Program**, the same on every layer. Layer steps to the
   next layer in a loop: DEFAULT, LOWER, FN, SYSTEM, BLUETOOTH. **Program** held = SYSTEM.
 - LOWER: F1/F2 previous/next virtual desktop, F3 task view, F4 new desktop, F8 input language,
@@ -113,17 +113,18 @@ github.com/a10kiloham/NicePillzViewZMK
   H J K L; Ctrl+A/Z/X/C/V on the left hand.
 - FN: F6 mute, F7 volume down, F8 volume up, F9 previous, F10 play/pause, F11 next, F12 stop.
 - SYSTEM (hold Program): **ESC or = = bootloader** (flashing mode), **F1-F4 select Bluetooth
-  profiles 1-4**, **F8 forgets all four Bluetooth pairings**, the Caps Lock key is **Caps Lock**,
-  left Shift is the **leader** key.
+  profiles 1-4**, **F8 forgets all four Bluetooth pairings**, the Caps Lock key **switches Caps
+  Lock off** (it never switches it on, so the keyboard cannot get stuck in capitals), left Shift
+  is the **leader** key.
 - BLUETOOTH (dot 5): the same F1-F4 and F8 keys without holding Program; everything else types
   normally.
 
 ### ZMK Studio
 Open [zmk.studio](https://zmk.studio) in Chrome or Edge (Web Serial; Firefox does not work) or the
 Studio desktop app, with the keyboard plugged in over USB and running normally, and choose the
-`NicePillz` serial device. The keyboard starts locked: press **F13** to unlock, then the keymap
-becomes editable. Program+Esc is *not* the Studio key, it reboots into the bootloader for
-flashing, and Studio cannot connect while the `NICENANO` drive is showing.
+`NicePillz` serial device. The keymap is editable straight away; Studio's lock is switched off
+(`CONFIG_ZMK_STUDIO_LOCKING=n`). Program+Esc is *not* a Studio key, it reboots into the
+bootloader for flashing, and Studio cannot connect while the `NICENANO` drive is showing.
 - Leader sequences (hold Program, tap left Shift, then type the sequence): `4` euro sign,
   `D 1`/`D 2` previous/next desktop, `W 1`/`W 2` move window left/right. Unicode macros (accented letters) type through [WinCompose](https://github.com/samhocevar/wincompose),
   which must be installed on the PC.
